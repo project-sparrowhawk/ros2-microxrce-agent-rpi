@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  agent:
+    build: ./agent
+    container_name: micro_xrce_agent
+    restart: unless-stopped
+    # Map the serial device from the Pi into the container
+    devices:
+      - "/dev/serial0:/dev/serial0"
+    # If you used USB instead, use "/dev/ttyUSB0:/dev/ttyUSB0"
+    group_add:
+      - "dialout"
+
+  ros:
+    build: ./ros
+    container_name: ros2_humble
+    restart: unless-stopped
+    network_mode: host        # DDS multicast works best on host network
+    environment:
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - ROS_DOMAIN_ID=0       # set if you need isolation
+    volumes:
+      - ./ws:/work            # your ROS 2 workspace on the host
+    tty: true
+    stdin_open: true
