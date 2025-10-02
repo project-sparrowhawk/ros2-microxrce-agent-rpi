@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Build Micro XRCE-DDS Agent
 WORKDIR /opt
-RUN git clone --depth=1 --branch v3.0.1 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
+RUN git clone --depth=1 -b v2.4.2 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
 WORKDIR /opt/Micro-XRCE-DDS-Agent/build
 RUN cmake .. -DCMAKE_BUILD_TYPE=Release && make -j"$(nproc)" && make install && ldconfig
 RUN ldconfig

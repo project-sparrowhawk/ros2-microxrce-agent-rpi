@@ -7,7 +7,9 @@ ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3-colcon-common-extensions \
       nano less iproute2 \
+      ros-humble-px4-msgs \
       && rm -rf /var/lib/apt/lists/*
+      
 
 # A workspace volume will be mounted at /work
 WORKDIR /work
